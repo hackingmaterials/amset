@@ -1,5 +1,9 @@
 # Change log
 
+## v0.6.1
+
+Fix imports that break on Python 3.12+, setuptools 82+, spglib 2.7+ and NumPy 2.4+ by @Andrew-S-Rosen in https://github.com/hackingmaterials/amset/pull/991
+
 ## v0.6.0
 
 This version fixes the piezoelectric (PIE) scattering rates. Previously, the relaxed-ion piezoelectric tensor was screened by the high-frequency dielectric constant, and the electric field was not projected onto the scattering direction. The coupling now uses the static dielectric constant, $`\mathbf{\hat{n}} \cdot (\mathbf{e} : \mathbf{\hat{S}}) / (\mathbf{\hat{n}} \cdot \boldsymbol{\epsilon}_\mathrm{s} \cdot \mathbf{\hat{n}})`$. PIE scattering rates are reduced, typically by $`(\epsilon_\mathrm{s} / \epsilon_\infty)^2`$, so mobilities limited by piezoelectric scattering will increase. PIE scattering now requires `static_dielectric`. Thanks to Samuel Poncé and Xinlei Duan for identifying this bug.
