@@ -2,9 +2,9 @@ import logging
 from typing import List, Tuple, Union
 
 import numpy as np
+import spglib
 from pymatgen.core.structure import Structure
 from pymatgen.io.ase import AseAtomsAdaptor
-from spglib import spglib
 
 from amset.constants import defaults, ktol
 

@@ -1,8 +1,8 @@
 import math
+from importlib.resources import files
 
 import numpy as np
 from monty.serialization import loadfn
-from pkg_resources import resource_filename
 
 # Format of quad schemes.
 # high:
@@ -14,7 +14,7 @@ from pkg_resources import resource_filename
 # low:
 #   triangle: centroid
 #   quad: dunavant_00
-QUAD_SCHEMES = loadfn(resource_filename("amset.interpolation.quad", "quad.json"))
+QUAD_SCHEMES = loadfn(str(files("amset.interpolation") / "quad.json"))
 
 
 def get_triangle_vol(simplex):
