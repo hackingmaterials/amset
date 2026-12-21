@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.integrate import trapezoid
 
 from amset.constants import boltzmann_au
 from amset.electronic_structure.fd import fd
@@ -20,7 +21,7 @@ def calculate_inverse_screening_length_sq(amset_data, dielectric):
         ef = fermi_levels[n, t]
         temp = amset_data.temperatures[t]
         f = fd(energies, ef, temp * boltzmann_au)
-        integral = np.trapz(tdos * f * (1 - f), x=energies)
+        integral = trapezoid(tdos * f * (1 - f), x=energies)
         inverse_screening_length_sq[n, t] = (
             integral * 4 * np.pi / (dielectric * boltzmann_au * temp * vol)
         )
